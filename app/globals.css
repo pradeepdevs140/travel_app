@@ -1,26 +1,93 @@
+/* ------------------------------------------
+   1) Import Fonts + Tailwind (MUST be first)
+------------------------------------------- */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss";
 
+/* ------------------------------------------
+   2) Define CSS Variables 
+------------------------------------------- */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --green-50: #30af5b;
+  --green-90: #292c27;
+
+  --gray-10: #eeeeee;
+  --gray-20: #a2a2a2;
+  --gray-30: #7b7b7b;
+  --gray-50: #585858;
+  --gray-90: #141414;
+
+  --orange-50: #ff814c;
+  --blue-70: #021639;
+  --yellow-50: #fec601;
+
+  --radius-5xl: 40px;
+  --max-w-10xl: 1512px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ------------------------------------------
+   3) Custom Tailwind v4 Utilities
+------------------------------------------- */
+
+@utility flexCenter {
+  @apply flex items-center justify-center;
+}
+@utility btn-green {
+  @apply bg-green-50 text-white border-green-50;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@utility btn-orange {
+  @apply bg-orange-50 text-white border-orange-50;
+}
+
+@utility btn-black {
+  @apply bg-black text-white border-black;
+}
+
+@utility text-gray-90 {
+  color: var(--gray-90);
+}
+
+@utility text-green-50 {
+  color: var(--green-50);
+}
+
+@utility bg-green-90 {
+  background-color: var(--green-90);
+}
+
+@utility bg-green-50 {
+  background-color: var(--green-50);
+}
+
+@utility bg-pattern {
+  background-image: url('/pattern.png');
+}
+
+@utility bg-pattern-2 {
+  background-image: url('/pattern-bg.png');
+}
+
+@utility rounded-5xl {
+  border-radius: var(--radius-5xl);
+}
+
+@utility max-w-10xl {
+  max-width: var(--max-w-10xl);
+}
+
+/* ------------------------------------------
+   4) Base Resets
+------------------------------------------- */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Inter", sans-serif;
 }
